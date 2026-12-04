@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>TechStore</title>
+ <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+ <header>
+ <h1>TechStore</h1>
+ <nav>
+ <a href="#inicio">Inicio</a>
+ <a href="#productos">Productos</a>
+ <a href="#carrito">Carrito (<span id="cantidad">0</span>)</a>
+ <button id="btnTema">Modo oscuro</button>
+ </nav>
+ </header>
+ <main>
+ <section id="inicio" class="bienvenida">
+ <h2>Bienvenido a TechStore</h2>
+ <p>Encuentra tus accesorios favoritos.</p>
+ <a class="boton" href="#productos">Ver productos</a>
+ </section>
+ <section id="productos">
+ <h2>Nuestros productos</h2>
+ <div class="contenedor-productos">
+ <article class="tarjeta">
+ <img src="imagenes/audifonos.svg" alt="Audifonos">
+ <h3>Audifonos</h3><p>Sonido de alta calidad.</p>
+ <p class="precio">$85.000</p>
+ <button class="agregar" data-nombre="Audifonos"
+ data-precio="85000">Agregar</button>
+ </article>
+ <article class="tarjeta">
+ <img src="imagenes/teclado.svg" alt="Teclado">
+ <h3>Teclado</h3><p>Ideal para trabajar.</p>
+ <p class="precio">$120.000</p>
+ <button class="agregar" data-nombre="Teclado"
+ data-precio="120000">Agregar</button>
+ </article>
+ <article class="tarjeta">
+ <img src="imagenes/mouse.svg" alt="Mouse">
+ <h3>Mouse</h3><p>Precision y comodidad.</p>
+ <p class="precio">$65.000</p>
+ <button class="agregar" data-nombre="Mouse"
+ data-precio="65000">Agregar</button>
+ </article>
+ </div>
+ </section>
+ <section id="carrito">
+ <h2>Carrito de compras</h2><ul id="listaCarrito"></ul>
+ <p>Total: $<span id="total">0</span></p>
+ <button id="btnVaciar">Vaciar carrito</button>
+ </section>
+ </main>
+ <footer>TechStore - Proyecto academico</footer>
+ <script src="script.js"></script>
+</body>
+</html>

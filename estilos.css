@@ -1,0 +1,69 @@
+* { box-sizing: border-box; }
+body {
+ margin: 0; font-family: Arial, sans-serif;
+ background: #f1f5f9; color: #1e293b;
+}
+header {
+ background: #0f172a; color: white; padding: 20px 40px;
+ display: flex; justify-content: space-between;
+ align-items: center; flex-wrap: wrap; gap: 15px;
+}
+header h1 { margin: 0; }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+nav a { color: white; text-decoration: none; }
+nav a:hover { color: #60a5fa; }
+.bienvenida {
+ background: #dbeafe; text-align: center; padding: 70px 20px;
+}
+.bienvenida h2 { font-size: 36px; margin-top: 0; }
+.bienvenida p { font-size: 18px; margin-bottom: 30px; }
+button, .boton {
+ display: inline-block; background: #2563eb; color: white;
+ padding: 12px 20px; border: none; border-radius: 8px;
+ cursor: pointer; text-decoration: none; font-size: 14px;
+ transition: background-color 0.3s;
+}
+button:hover, .boton:hover { background: #1d4ed8; }
+#productos { max-width: 1200px; margin: auto; padding: 40px 20px; }
+#productos h2 { text-align: center; margin-bottom: 30px; }
+.contenedor-productos {
+ display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px;
+}
+.tarjeta {
+ background: white; padding: 20px; border-radius: 15px;
+ text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+ transition: transform 0.3s;
+}
+.tarjeta:hover { transform: translateY(-5px); }
+.tarjeta img { width: 100%; height: 200px; object-fit: contain; }
+.tarjeta h3 { font-size: 22px; }
+.precio { color: #2563eb; font-size: 24px; font-weight: bold; }
+
+#carrito {
+ max-width: 1160px; margin: 20px auto 40px; padding: 30px;
+ background: white; border-radius: 15px;
+}
+#listaCarrito { list-style: none; padding: 0; }
+#listaCarrito li { padding: 12px; border-bottom: 1px solid #cbd5e1; }
+#total { font-size: 24px; font-weight: bold; }
+#btnVaciar { background: #dc2626; }
+#btnVaciar:hover { background: #b91c1c; }
+footer {
+ background: #0f172a; color: white; text-align: center;
+ padding: 20px;
+}
+body.oscuro { background: #0f172a; color: #f8fafc; }
+body.oscuro .tarjeta,
+body.oscuro #carrito,
+body.oscuro .bienvenida { background: #1e293b; }
+body.oscuro .precio { color: #93c5fd; }
+@media (max-width: 900px) {
+ .contenedor-productos { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+ header { flex-direction: column; padding: 20px; }
+ nav { justify-content: center; }
+ .contenedor-productos { grid-template-columns: 1fr; }
+ .bienvenida h2 { font-size: 28px; }
+ #carrito { margin: 20px; }
+}
