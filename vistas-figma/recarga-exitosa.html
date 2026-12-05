@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saldo Actualizado y Sincronizado - Pagos y Recargas</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="vista-modal">
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="main.html">
+      <span class="brand__name">Parqueadero IUSH</span>
+      <span class="brand__sub">Portal Universitario</span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="main.html">Inicio</a>
+      <a href="pagos-recargas.html" class="is-active">Pagos y<br>Recargas</a>
+      <a href="#movimientos">Historial</a>
+    </nav>
+    <div class="topbar__badges">
+      <span class="badge badge--blue">ESTUDIANTE</span>
+      <span class="badge badge--plain">&bull; Vehículo: Moto (Placa: KLY-42F)</span>
+    </div>
+    <div class="user">
+      <div class="user__txt"><strong>Carlos Mario Vélez</strong><span>carlos.velez@iush.edu.co</span></div>
+      <span class="avatar" aria-hidden="true">C</span>
+    </div>
+  </div>
+</header>
+
+
+  <main class="page" id="contenido" aria-hidden="true"><h1 class="page__title">Gestión de Saldo &amp; Monedero</h1>
+    
+    <div hidden class="banner banner--warn" role="alert" id="banner">
+      <span class="banner__ico" aria-hidden="true">&#9888;</span>
+      <div class="banner__txt"><strong>Saldo disponible bajo</strong>
+        <span>Tu saldo es de solo $3.500 COP. Te sugerimos recargar con anticipación para evitar filas al salir del campus.</span></div>
+      <a class="btn btn--warn" href="#recargar">Recargar ahora</a>
+      <button class="banner__close" type="button" aria-label="Cerrar aviso" data-close="banner">&times;</button>
+    </div>
+    <div class="grid">
+      <div class="col col--left">
+        <section class="card wallet" aria-labelledby="t-wallet">
+          <div class="wallet__top">
+            <span class="badge badge--blue" id="t-wallet">&#9673; MONEDERO DIGITAL NFC</span>
+            <span class="badge badge--green">&bull; Vinculado: Carnet #8492</span>
+          </div>
+          <p class="label">SALDO DISPONIBLE</p>
+          <p class="balance">$3.500 <small>COP</small></p>
+          <p class="hint">Alcanza para <strong>1 salida</strong> de tu vehículo registrado.</p>
+          
+        <div class="pending">
+          <div class="pending__head"><span>SALDO PENDIENTE POR ACTIVAR</span><span aria-hidden="true">&#9638;</span></div>
+          <div class="pending__amount">$10.000 <small>COP</small></div>
+          <p>Sincroniza los fondos al instante con tu carnet institucional o llavero NFC al pulsar aquí o acercarlo al punto de validación en torniquetes.</p>
+          <a class="btn btn--primary btn--block" href="main.html" id="btnActivar">&#8635; Activar saldo ahora</a>
+        </div>
+          <div class="wallet__foot"><span>&#9711; Acceso automático sin tiquete</span><span>Rev. 08:30 AM</span></div>
+        </section>
+
+        <section class="card tarifas" aria-labelledby="t-tarifas">
+          <h2 id="t-tarifas"><span class="ico-p">P</span> Tarifas Vigentes</h2>
+          <p class="sub">Cobro por jornada / evento institucional</p>
+          <div class="tarifa tarifa--active">
+            <span class="tarifa__ico" aria-hidden="true">&#9961;</span>
+            <div><strong>Moto</strong><span class="chip-reg">Tu vehículo registrado (KLY-42F)</span></div>
+            <div class="tarifa__precio">$3.300 <small>COP</small></div>
+          </div>
+          <div class="tarifa">
+            <span class="tarifa__ico" aria-hidden="true">&#9974;</span>
+            <div><strong>Carro</strong><span class="sub">Automóvil o camperos</span></div>
+            <div class="tarifa__precio">$3.800 <small>COP</small></div>
+          </div>
+          <p class="note">&#9432; Tarifa subsidiada para la comunidad IUSH.</p>
+        </section>
+      </div>
+
+      <div class="col col--right">
+        <section class="card recarga" id="recargar" aria-labelledby="t-recarga">
+          <div class="recarga__head">
+            <h2 id="t-recarga">Recargar Saldo</h2>
+            <span class="badge badge--green">Inmediato</span>
+          </div>
+          <p class="sub">Selecciona el monto deseado y tu medio de pago institucional de preferencia.</p>
+
+          <form id="formRecarga" novalidate>
+            <p class="label">SELECCIONAR MONTO SUGERIDO</p>
+            <div class="montos" role="group" aria-label="Montos sugeridos">
+              <button type="button" class="monto-btn" data-monto="5000">$5.000</button>
+              <button type="button" class="monto-btn is-selected" data-monto="10000">$10.000</button>
+              <button type="button" class="monto-btn" data-monto="20000">$20.000</button>
+              <button type="button" class="monto-btn" data-monto="50000">$50.000</button>
+            </div>
+
+            <label class="label" for="montoCustom">O ESCRIBE UN VALOR PERSONALIZADO</label>
+            <div class="input-money">
+              <span>$</span>
+              <input id="montoCustom" name="monto" type="number" inputmode="numeric" min="2000" max="200000" step="500" value="10000">
+              <span class="cop">COP</span>
+            </div>
+            <p class="hint hint--small" id="errMonto">Mínimo $2.000 &bull; Máximo $200.000 COP</p>
+
+            <p class="label">MEDIO DE PAGO</p>
+            <div class="metodos" role="radiogroup" aria-label="Medio de pago">
+              <label class="metodo is-selected">
+                <input type="radio" name="metodo" value="PSE / Nequi" checked>
+                <span class="metodo__ico" aria-hidden="true">&#127974;</span>
+                <strong>PSE / Nequi</strong><span>Banca digital y cuentas corrientes / ahorros</span>
+              </label>
+              <label class="metodo">
+                <input type="radio" name="metodo" value="Crédito / Débito">
+                <span class="metodo__ico" aria-hidden="true">&#128179;</span>
+                <strong>Crédito / Débito</strong><span>Visa, Mastercard, American Express</span>
+              </label>
+              <label class="metodo">
+                <input type="radio" name="metodo" value="Transferencia QR">
+                <span class="metodo__ico" aria-hidden="true">&#9638;</span>
+                <strong>Transferencia QR</strong><span>Bancolombia, Daviplata, Nequi</span>
+              </label>
+            </div>
+
+            <div class="resumen">
+              <div><span>Subtotal recarga:</span><span id="subtotal">$10.000 COP</span></div>
+              <div><span>Comisión del portal IUSH:</span><span class="free">$0 COP (Gratis)</span></div>
+              <div class="resumen__total"><span>Total a pagar:</span><span id="total">$10.000 COP</span></div>
+            </div>
+
+            <button class="btn btn--primary btn--block btn--lg" type="submit">&#128274; Recargar ahora</button>
+            <p class="secure">&#128274; Transacción 100% encriptada mediante pasarela certificada IUSH</p>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <section class="card movimientos" id="movimientos" aria-labelledby="t-mov">
+      <div class="movimientos__head">
+        <h2 id="t-mov">&#9776; Últimos movimientos</h2>
+        <a href="#movimientos">Ver historial completo &rarr;</a>
+      </div>
+      <table>
+        <thead><tr><th>FECHA Y HORA</th><th>CONCEPTO / MOVIMIENTO</th><th>MONTO</th><th>REFERENCIA / DISPOSITIVO</th><th>ESTADO</th></tr></thead>
+        <tbody>
+        <tr>
+          <td data-label="Fecha y hora">Hoy, 08:15 AM</td>
+          <td data-label="Concepto"><span class="mov-ico mov-ico--out" aria-hidden="true">&uarr;</span>Cobro salida - Moto</td>
+          <td data-label="Monto" class="monto monto--neg">-$3.300 COP</td>
+          <td data-label="Referencia" class="ref">Carnet NFC #8492</td>
+          <td data-label="Estado" class="estado"><span class="pill pill--ok">Sincronizado</span></td>
+        </tr>
+        <tr>
+          <td data-label="Fecha y hora">Ayer, 05:40 PM</td>
+          <td data-label="Concepto"><span class="mov-ico mov-ico--in" aria-hidden="true">&darr;</span>Recarga web - PSE</td>
+          <td data-label="Monto" class="monto monto--pos">+$10.000 COP</td>
+          <td data-label="Referencia" class="ref">Ref #REC-98214</td>
+          <td data-label="Estado" class="estado"><span class="pill pill--pend">Pendiente por activar</span></td>
+        </tr>
+        <tr>
+          <td data-label="Fecha y hora">24 Oct, 01:20 PM</td>
+          <td data-label="Concepto"><span class="mov-ico mov-ico--out" aria-hidden="true">&uarr;</span>Cobro salida - Moto</td>
+          <td data-label="Monto" class="monto monto--neg">-$3.300 COP</td>
+          <td data-label="Referencia" class="ref">Carnet NFC #8492</td>
+          <td data-label="Estado" class="estado"><span class="pill pill--ok">Sincronizado</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+
+  <div class="overlay" role="dialog" aria-modal="true" aria-labelledby="t-modal">
+    <div class="modal">
+      <span class="modal__check" aria-hidden="true">&#10003;</span>
+      <h2 id="t-modal">¡Recarga Realizada con Éxito!</h2>
+      <p class="modal__lead">Tu pago a través de <span id="mMetodoTxt">PSE / Nequi</span> ha sido aprobado y el saldo está listo para usar.</p>
+      <dl class="detalle">
+        <div><dt>Monto recargado:</dt><dd id="mMonto" class="strong">$10.000 COP</dd></div>
+        <div><dt>Nuevo Saldo Disponible:</dt><dd id="mSaldo" class="strong blue">$23.500 COP</dd></div>
+        <div><dt>Referencia de pago:</dt><dd>IUSH-REC-2026-88412</dd></div>
+        <div><dt>Fecha y hora:</dt><dd id="mFecha">Hoy, 10:42 AM</dd></div>
+        <div><dt>Método:</dt><dd><span class="dot"></span> <span id="mMetodo">PSE - Nequi</span></dd></div>
+        <div><dt>Destino:</dt><dd>Carnet NFC (Moto - KLY-42F)</dd></div>
+      </dl>
+      <p class="modal__info">&#9432; Tu saldo se sincronizará automáticamente en la próxima lectura de torniquete o barrera vehicular.</p>
+      <a class="btn btn--primary btn--block" href="main.html">Entendido / Ir al Inicio</a>
+      <button class="btn btn--ghost btn--block" type="button" id="btnPdf">&#8681; Descargar comprobante en PDF</button>
+    </div>
+  </div>
+
+  <script src="js/vistas.js"></script>
+</body>
+</html>
